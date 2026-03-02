@@ -383,3 +383,49 @@ input::placeholder{color:rgba(155,176,211,.75)}
   margin-top:26px;
   text-align:center;
 }
+
+/* ===== MOBILE “BLUE SCREEN” FIX (iOS Safari safe) ===== */
+@media (max-width: 900px){
+
+  /* iOS Safari sometimes bugs with sticky + backdrop-filter */
+  .nav{
+    position: relative;
+    top: auto;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(11,18,32,.92);
+  }
+
+  /* Ensure content always has visible space */
+  .wrap{
+    min-height: 100vh;
+    padding: 18px 14px 34px;
+  }
+
+  /* Prevent weird iOS text scaling/layout jumps */
+  body{
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Reduce “empty space” so hero content shows immediately */
+  .hero{
+    padding: 18px 0 10px;
+    gap: 14px;
+  }
+
+  /* Make the feature card fit the screen */
+  .hero .card{
+    max-width: 100%;
+  }
+
+  /* Make buttons easy to tap and visible */
+  .btn{
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 16px;
+  }
+
+  .cta{
+    width: 100%;
+  }
+}
