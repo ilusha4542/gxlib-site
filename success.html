@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Purchase Successful — GxPLib</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav">
+      <a class="brand" href="index.html">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <div style="font-size:15px;">GxPLib</div>
+          <div class="mini">Audit-Ready Documentation Library</div>
+        </div>
+      </a>
+
+      <div class="navlinks">
+        <a href="shop.html">Shop</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+      </div>
+
+      <a class="btn" href="shop.html">Back to Shop</a>
+    </div>
+
+    <section class="section">
+      <h2>Success ✅</h2>
+      <p>Thanks for your purchase. Stripe will email your receipt and (if configured) a download link.</p>
+      <div class="card">
+        <div class="panel">
+          <h3>Next steps</h3>
+          <ul>
+            <li>Check your email receipt from Stripe.</li>
+            <li>If you don’t see it, check spam/junk folders.</li>
+            <li>For support: <span class="badge">support@gxplib.com</span> (replace with your real inbox)</li>
+          </ul>
+          <div class="hr"></div>
+          <a class="btn primary" href="shop.html">Buy another bundle</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      <div class="mini">© <span id="yr"></span> GxPLib</div>
+    </div>
+  </div>
+  <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact — GxPLib</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav">
+      <a class="brand" href="index.html">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <div style="font-size:15px;">GxPLib</div>
+          <div class="mini">Audit-Ready Documentation Library</div>
+        </div>
+      </a>
+
+      <div class="navlinks">
+        <a href="shop.html">Shop</a>
+        <a href="why.html">Why</a>
+        <a href="samples.html">Samples</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+      </div>
+
+      <a class="btn" href="shop.html">Shop</a>
+    </div>
+
+    <div class="breadcrumb">Home / Contact</div>
+
+    <section class="section" style="padding-top:0;">
+      <h2>Get access / updates</h2>
+      <p>Simple email form for now. Later you can connect it to a real form backend.</p>
+
+      <div class="card">
+        <div class="panel">
+          <h3 style="margin:0;">Contact</h3>
+          <div class="mini">Tell us what pack you want, and whether this is single-site or multi-site.</div>
+
+          <form class="form" onsubmit="sendEmail(event)">
+            <input id="name" placeholder="Your name" required />
+            <input id="email" type="email" placeholder="Work email" required />
+            <input id="company" placeholder="Company / Site" />
+            <input id="interest" placeholder="Interested in (e.g., Automation Validation Kit)" />
+            <button class="btn primary" type="submit">Send</button>
+          </form>
+
+          <div class="smallprint">
+            By contacting us, you agree we may reply via email. No spam. Unsubscribe anytime.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      <div class="mini">© <span id="yr"></span> GxPLib</div>
+    </div>
+  </div>
+
+  <script>
+    function sendEmail(e){
+      e.preventDefault();
+      const name = encodeURIComponent(document.getElementById('name').value || '');
+      const email = encodeURIComponent(document.getElementById('email').value || '');
+      const company = encodeURIComponent(document.getElementById('company').value || '');
+      const interest = encodeURIComponent(document.getElementById('interest').value || '');
+
+      const subject = encodeURIComponent('GxPLib — Access Request');
+      const body = encodeURIComponent(
+        `Name: ${decodeURIComponent(name)}\n` +
+        `Email: ${decodeURIComponent(email)}\n` +
+        `Company/Site: ${decodeURIComponent(company)}\n` +
+        `Interested in: ${decodeURIComponent(interest)}\n\n` +
+        `Notes:\n`
+      );
+
+      const to = 'sales@gxplib.com'; /* replace with your real inbox */
+      window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+    }
+
+    document.getElementById('yr').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
